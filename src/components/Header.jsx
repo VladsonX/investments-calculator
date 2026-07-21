@@ -5,7 +5,7 @@ export default function Header() {
     <header className={styles.header}>
       <img
         className={styles.img}
-        src="investment-calculator-logo.png"
+        src="bank.png"
         alt="Investment Calculator Logo"
       />
       <h1 className={styles.title}>React Investment Calculator</h1>
