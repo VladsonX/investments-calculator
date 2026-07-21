@@ -11,3 +11,11 @@
   border-radius: 4px;
   background: linear-gradient(180deg, #307e6c, #2b996d);
 }
+
+.error {
+  display: block;
+  text-align: center;
+  margin: 1rem auto;
+  color: #f87171;
+  font-size: 0.75rem;
+}

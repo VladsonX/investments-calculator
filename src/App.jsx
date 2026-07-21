@@ -13,6 +13,8 @@ function App() {
     duration: 10,
   });
 
+  const inputsAreValid = inputs.duration >= 1;
+
   function handleInputChange(field, value) {
     setInputs(prev => ({ ...prev, [field]: +value }));
   }
@@ -46,7 +48,12 @@ function App() {
           />
         </div>
       </Section>
-      <Results userInputs={inputs} />
+      {!inputsAreValid && (
+        <p className={styles['error']}>
+          Please enter a valid duration (1 year or more).
+        </p>
+      )}
+      {inputsAreValid && <Results userInputs={inputs} />}
     </>
   );
 }
