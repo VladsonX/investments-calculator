@@ -9,7 +9,7 @@ function UserInput({ label, onChange, value }) {
     if (event.target.value >= 0) onChange(event.target.value);
   }
   return (
-    <p>
+    <div className={styles['input-element']}>
       <label className={styles['label']}>{label}</label>
       {inputLessZero && (
         <p className={styles['error']}>Please enter a valid number.</p>
@@ -19,10 +19,9 @@ function UserInput({ label, onChange, value }) {
         className={styles['input']}
         type="number"
         onChange={handleChangeInput}
-        min="0"
         value={value}
       />
-    </p>
+    </div>
   );
 }
 

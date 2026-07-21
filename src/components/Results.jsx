@@ -2,6 +2,10 @@ import styles from './Results.module.css';
 import { formatter } from '../util/investment';
 
 export default function Results({ results }) {
+  const initialInvestment =
+    results[0].valueEndOfYear -
+    results[0].interest -
+    results[0].annualInvestment;
   return (
     <table className={styles.result}>
       <thead className={styles.thead}>
@@ -15,9 +19,10 @@ export default function Results({ results }) {
       </thead>
       <tbody className={styles.tbody}>
         {results.map(result => {
-          const totalInterest = results
-            .filter(res => res.year <= result.year)
-            .reduce((sum, res) => sum + res.interest, 0);
+          const totalInterest =
+            result.valueEndOfYear -
+            result.annualInvestment * result.year -
+            initialInvestment;
           const investedCapital = result.valueEndOfYear - totalInterest;
 
           return (

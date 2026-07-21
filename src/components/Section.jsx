@@ -1,8 +1,7 @@
 import UserInput from './UserInput';
-import styles from './Section.module.css';
 
-function Section({ children }) {
-  return <section className={styles['user-input']}>{children}</section>;
+function Section({ children, ...props }) {
+  return <section {...props}>{children}</section>;
 }
 
 export default Section;

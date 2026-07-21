@@ -14,10 +14,7 @@ function App() {
   });
 
   function handleInputChange(field, value) {
-    setInputs(prev => {
-      const updatedInputs = { ...prev, [field]: +value };
-      return updatedInputs;
-    });
+    setInputs(prev => ({ ...prev, [field]: +value }));
   }
 
   const results = calculateInvestmentResults(inputs);
@@ -25,7 +22,7 @@ function App() {
   return (
     <>
       <Header />
-      <Section>
+      <Section className={styles['user-input']}>
         <div className={styles['input-group']}>
           <UserInput
             value={inputs.initialInvestment}
