@@ -1,7 +1,7 @@
 import styles from './UserInput.module.css';
 import { useState } from 'react';
 
-function UserInput({ label, onChange, value }) {
+function UserInput({ label, onChange, userInput }) {
   const [inputLessZero, setInputLessZero] = useState(false);
 
   function handleChangeInput(event) {
@@ -19,7 +19,7 @@ function UserInput({ label, onChange, value }) {
         className={styles['input']}
         type="number"
         onChange={handleChangeInput}
-        value={value}
+        value={userInput}
       />
     </div>
   );

@@ -1,7 +1,10 @@
 import styles from './Results.module.css';
 import { formatter } from '../util/investment';
+import { calculateInvestmentResults } from '../util/investment';
 
-export default function Results({ results }) {
+export default function Results({ userInputs }) {
+  const results = calculateInvestmentResults(userInputs);
+
   const initialInvestment =
     results[0].valueEndOfYear -
     results[0].interest -
