@@ -5,20 +5,18 @@ import { useState } from 'react';
 import Results from './components/Results';
 import { calculateInvestmentResults } from './util/investment';
 function App() {
-  // const [initialInvestment, setInitialInvestment] = useState('');
-  // const [annualInvestment, setAnnualInvestment] = useState('');
-  // const [expectedReturn, setExpectedReturn] = useState('');
-  // const [duration, setDuration] = useState('');
-
   const [inputs, setInputs] = useState({
-    initialInvestment: '',
-    annualInvestment: '',
-    expectedReturn: '',
-    duration: '',
+    initialInvestment: 0,
+    annualInvestment: 0,
+    expectedReturn: 0,
+    duration: 0,
   });
 
   function handleInputChange(field, value) {
-    setInputs(prev => ({ ...prev, [field]: value }));
+    setInputs(prev => {
+      const updatedInputs = { ...prev, [field]: +value };
+      return updatedInputs;
+    });
   }
 
   const results = calculateInvestmentResults(inputs);

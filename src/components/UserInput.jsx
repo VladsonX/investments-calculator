@@ -13,6 +13,7 @@ function UserInput({ label, onChange }) {
           className={styles['input']}
           type="number"
           onChange={handleChange}
+          min="0"
         />
       </p>
     </div>
